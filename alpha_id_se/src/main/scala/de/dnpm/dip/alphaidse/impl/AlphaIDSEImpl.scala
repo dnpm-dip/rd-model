@@ -51,7 +51,7 @@ object AlphaIDSEImpl
   {
     val catalogs: NonEmptyList[(String,Eval[CodeSystem[AlphaIDSE]])] =
       NonEmptyList
-        .of("2024","2025","2026")
+        .of("2024","2025","2026","2027")
         .map {
           version =>
             version -> Eval.later {
