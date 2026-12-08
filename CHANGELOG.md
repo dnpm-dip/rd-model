@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3](https://github.com/dnpm-dip/rd-model/compare/v1.2.2...v1.2.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* Added Alpha-ID-SE 2027 and latest HPO ([#13](https://github.com/dnpm-dip/rd-model/issues/13)) ([1aa697f](https://github.com/dnpm-dip/rd-model/commit/1aa697f4a111f2981f197a8152546aa5620c3b5a))
+
 ## [1.2.2](https://github.com/dnpm-dip/rd-model/compare/v1.2.1...v1.2.2) (2026-10-21)
 
 
