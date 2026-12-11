@@ -6,7 +6,7 @@ import scala.util.Properties.envOrElse
 name := "rd-model"
 ThisBuild / organization := "de.dnpm.dip"
 ThisBuild / scalaVersion := "2.13.18"
-ThisBuild / version      := envOrElse("VERSION","1.2.0-SNAPSHOT")
+ThisBuild / version      := envOrElse("VERSION","1.2.3-SNAPSHOT")
 
 val ownerRepo  = envOrElse("REPOSITORY","dnpm-dip/rd-model").split("/")
 ThisBuild / githubOwner      := ownerRepo(0)
