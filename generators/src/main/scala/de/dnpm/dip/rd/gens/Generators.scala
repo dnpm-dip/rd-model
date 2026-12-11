@@ -331,9 +331,16 @@ trait Generators
       Some(modifier)
     )
 
-  private val bases =
-    Seq("A","C","G","T")
+  private val bases = Seq("A","C","G","T")
 
+  val genZygosityWithVAF: Gen[(Coding[Variant.Zygosity.Value],Option[Double])] =
+    for {
+      zygosity <- Gen.`enum`(Variant.Zygosity)
+      vaf <- zygosity match {
+        case Variant.Zygosity.Mosaic => Gen.doublesBetween(0,1).map(Some(_))
+        case _                       => Gen.const(None)
+      }
+    } yield (Coding(zygosity),vaf)
 
   def genSmallVariant(
     patient: Patient
@@ -348,13 +355,10 @@ trait Generators
       alt   <- Gen.oneOf((bases.toSet - ref).toSeq)
       dnaChg <- Gen.oneOf(gDNAChanges)
       proteinChg <- Gen.oneOf(proteinChanges)
+      zygosityVAF <- genZygosityWithVAF
+      (zygosity,vaf) = zygosityVAF
       acmgClass <- Gen.of[Coding[ACMG.Class.Value]]
-      acmgCriteria <-
-        Gen.list(
-          Gen.intsBetween(1,3),
-          Gen.of[ACMG.Criterion]
-        )
-      zygosity <- Gen.of[Coding[Variant.Zygosity.Value]]
+      acmgCriteria <- Gen.list(Gen.intsBetween(1,3),Gen.of[ACMG.Criterion])
       segAnalysis <- Gen.of[Coding[Variant.SegregationAnalysis.Value]]
       inh <- Gen.of[Coding[Variant.ModeOfInheritance.Value]]
       signif <- Gen.of[Coding[Variant.Significance.Value]]
@@ -374,6 +378,7 @@ trait Generators
         Some(dnaChg),
         Some(dnaChg),
         Some(proteinChg),
+        vaf,
         Some(acmgClass),
         Some(acmgCriteria.toSet),
         Some(zygosity),
@@ -394,13 +399,10 @@ trait Generators
       iscn  = Code[ISCN]("ISCN description...")
       dnaChg <- Gen.oneOf(gDNAChanges)
       proteinChg <- Gen.oneOf(proteinChanges)
+      zygosityVAF <- genZygosityWithVAF
+      (zygosity,vaf) = zygosityVAF
       acmgClass <- Gen.of[Coding[ACMG.Class.Value]]
-      acmgCriteria <-
-        Gen.list(
-          Gen.intsBetween(1,3),
-          Gen.of[ACMG.Criterion]
-        )
-      zygosity <- Gen.of[Coding[Variant.Zygosity.Value]]
+      acmgCriteria <- Gen.list(Gen.intsBetween(1,3),Gen.of[ACMG.Criterion])
       segAnalysis <- Gen.of[Coding[Variant.SegregationAnalysis.Value]]
       inh <- Gen.of[Coding[Variant.ModeOfInheritance.Value]]
       signif <- Gen.of[Coding[Variant.Significance.Value]]
@@ -416,6 +418,7 @@ trait Generators
         Some(dnaChg),
         Some(dnaChg),
         Some(proteinChg),
+        vaf,
         Some(acmgClass),
         Some(acmgCriteria.toSet),
         Some(zygosity),
@@ -439,13 +442,10 @@ trait Generators
       typ   <- Gen.of[Coding[CopyNumberVariant.Type.Value]]
       dnaChg <- Gen.oneOf(gDNAChanges)
       proteinChg <- Gen.oneOf(proteinChanges)
+      zygosityVAF <- genZygosityWithVAF
+      (zygosity,vaf) = zygosityVAF
       acmgClass <- Gen.of[Coding[ACMG.Class.Value]]
-      acmgCriteria <-
-        Gen.list(
-          Gen.intsBetween(1,3),
-          Gen.of[ACMG.Criterion]
-        )
-      zygosity <- Gen.of[Coding[Variant.Zygosity.Value]]
+      acmgCriteria <- Gen.list(Gen.intsBetween(1,3),Gen.of[ACMG.Criterion])
       segAnalysis <- Gen.of[Coding[Variant.SegregationAnalysis.Value]]
       inh <- Gen.of[Coding[Variant.ModeOfInheritance.Value]]
       signif <- Gen.of[Coding[Variant.Significance.Value]]
@@ -464,6 +464,7 @@ trait Generators
         Some(dnaChg),
         Some(dnaChg),
         Some(proteinChg),
+        vaf,
         Some(acmgClass),
         Some(acmgCriteria.toSet),
         Some(zygosity),

@@ -211,6 +211,7 @@ sealed abstract class Variant extends BaseVariant
   val cDNAChange: Option[Code[HGVS.DNA]]
   val gDNAChange: Option[Code[HGVS.DNA]]
   val proteinChange: Option[Code[HGVS.Protein]]
+  val allelicFrequency: Option[Double]
   val acmgClass: Option[Coding[ACMG.Class.Value]]
   val acmgCriteria: Option[Set[ACMG.Criterion]]
   val zygosity: Option[Coding[Variant.Zygosity.Value]]
@@ -230,6 +231,7 @@ object Variant
   {
     val Heterozygous  = Value("heterozygous")
     val Homozygous    = Value("homozygous")
+    val Mosaic        = Value("mosaic")
     val CompHet       = Value("comp-het")
     val Hemi          = Value("hemi")
     val Homoplasmic   = Value("homoplasmic")
@@ -239,6 +241,7 @@ object Variant
       Map(
         Heterozygous  -> "Heterozygous",
         Homozygous    -> "Homozygous",
+        Mosaic        -> "Mosaic",
         CompHet       -> "Compound heterozygous",
         Hemi          -> "Hemizygous",
         Homoplasmic   -> "Homoplasmic",
@@ -398,6 +401,7 @@ final case class SmallVariant
   cDNAChange: Option[Code[HGVS.DNA]],
   gDNAChange: Option[Code[HGVS.DNA]],
   proteinChange: Option[Code[HGVS.Protein]],
+  allelicFrequency: Option[Double],
   acmgClass: Option[Coding[ACMG.Class.Value]],
   acmgCriteria: Option[Set[ACMG.Criterion]],
   zygosity: Option[Coding[Variant.Zygosity.Value]],
@@ -426,6 +430,7 @@ final case class StructuralVariant
   cDNAChange: Option[Code[HGVS.DNA]],
   gDNAChange: Option[Code[HGVS.DNA]],
   proteinChange: Option[Code[HGVS.Protein]],
+  allelicFrequency: Option[Double],
   acmgClass: Option[Coding[ACMG.Class.Value]],
   acmgCriteria: Option[Set[ACMG.Criterion]],
   zygosity: Option[Coding[Variant.Zygosity.Value]],
@@ -457,6 +462,7 @@ final case class CopyNumberVariant
   cDNAChange: Option[Code[HGVS.DNA]],
   gDNAChange: Option[Code[HGVS.DNA]],
   proteinChange: Option[Code[HGVS.Protein]],
+  allelicFrequency: Option[Double],
   acmgClass: Option[Coding[ACMG.Class.Value]],
   acmgCriteria: Option[Set[ACMG.Criterion]],
   zygosity: Option[Coding[Variant.Zygosity.Value]],
